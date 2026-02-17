@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta Sorpresa 💖</title>
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Playfair Display',serif;
+    background:
+        radial-gradient(circle at 15% 20%, #fde2e4 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, #e0c3fc 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, #fbcfe8 0%, transparent 55%),
+        linear-gradient(120deg,#b22831,#fdf2f8,#f5d0fe);
+    background-size:200% 200%;
+    animation:fondoRomantico 20s ease infinite;
+}
+
+@keyframes fondoRomantico{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+#btnMusica{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    z-index:10;
+    padding:12px 22px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:#f472b6;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transition:.3s;
+}
+#btnMusica:hover{
+    transform:scale(1.1);
+}
+
+
+/* 💓 PARTÍCULAS DE CORAZONES */
+.corazones{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+}
+.corazones span{
+    position:absolute;
+    color:#e70a0a;
+    opacity:.6;
+    animation:flotar linear infinite;
+}
+@keyframes flotar{
+    from{transform:translateY(110vh) scale(.5);}
+    to{transform:translateY(-10vh) scale(1.3);}
+}
+
+/* 🎁 REGALO */
+#regalo{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:260px;
+    height:200px;
+    background:#f9a8d4;
+    border-radius:18px;
+    cursor:pointer;
+    box-shadow:0 30px 50px rgba(0,0,0,.25);
+    z-index:5;
+}
+.texto-regalo{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Great Vibes', cursive;
+    font-size:64px;
+    color:white;
+    text-shadow:
+        0 0 8px #f472b6,
+        0 0 15px #fb7185;
+    pointer-events:none;
+}
+
+#tapa{
+    position:absolute;
+    top:-45px;
+    left:0;
+    width:100%;
+    height:70px;
+    background:#dda3c1;
+    border-radius:18px 18px 12px 12px;
+    transition:1s;
+}
+#regalo.abierto #tapa{
+    transform:rotateX(120deg) translateY(-60px);
+    opacity:0;
+}
+#regalo.abierto{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.85);
+    transition:1s;
+}
+.sello{
+    position:absolute;
+    top:18px;
+    right:25px;
+    width:52px;
+    height:52px;
+    background:#f472b6;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-family:'Great Vibes',cursive;
+    font-size:22px;
+    box-shadow:0 6px 15px rgba(0,0,0,.25);
+}
+
+
+/* 💌 CARTA REAL */
+#carta{
+    display:none;
+    position:absolute;
+    left:50%;
+    top:55%;
+    transform:translate(-50%,-50%);
+    width:620px;
+    padding:70px 60px 60px;
+    background:linear-gradient(#ec90d5,#fff7ed);
+    border-radius:14px;
+    box-shadow:0 30px 60px rgba(0,0,0,.25),
+               inset 0 0 0 2px #fbcfe8;
+    z-index:4;
+    animation:latido 3s infinite;
+}
+#carta::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:80px;
+    background:#fbcfe8;
+    border-radius:14px 14px 0 0;
+}
+#carta::after{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px dashed #f9a8d4;
+    border-radius:10px;
+}
+@keyframes latido{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.02);}
+}
+.carta-oculta{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.85);
+    transition:1.2s;
+}
+.carta-contenido{position:relative;z-index:2;}
+
+.fecha{text-align:right;font-size:14px;color:#9d174d;}
+.saludo{
+    font-family:'Great Vibes',cursive;
+    font-size:36px;
+    color:#9d174d;
+    margin:20px 0;
+}
+.texto{
+    font-size:20px;
+    color:#4d0421;
+    line-height:1.7;
+    margin-bottom:18px;
+}
+.firma{
+    margin-top:30px;
+    text-align:right;
+    font-family:'Great Vibes',cursive;
+    font-size:32px;
+    color:#9d174d;
+}
+
+/* 🎁 BOTÓN */
+#sorpresa{
+    display:none;
+    margin:35px auto 0;
+    padding:14px 34px;
+    font-size:18px;
+    background:#f472b6;
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transition:.3s;
+}
+#sorpresa:hover{transform:scale(1.1);}
+
+/* 🖼️ FOTOS */
+.fotos{position:absolute;inset:0;z-index:2;}
+.foto{
+    position:absolute;
+    opacity:0;
+    transform:scale(.6);
+    transition:1s;
+}
+.foto.mostrar{
+    opacity:1;
+    transform:scale(1);
+}
+.corazon-final{
+    animation:latidoFinal 1.6s infinite;
+}
+
+@keyframes latidoFinal{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    backdrop-filter:blur(0px);
+    transition:.8s;
+    pointer-events:none;
+    z-index:1;
+}
+
+body.carta-activa::before{
+    backdrop-filter:blur(6px);
+}
+
+.foto img{
+    width:140px;
+    height:140px;
+    border-radius:18px;
+    padding:5px;
+    object-fit:cover;
+    background:linear-gradient(45deg,#f9a8d4,#fde68a,#f9a8d4);
+    background-size:300% 300%;
+    animation:brillo 4s infinite;
+}
+@keyframes brillo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+.foto:hover{transform:scale(1.35);z-index:6;}
+</style>
+</head>
+
+<body>
+
+<!-- 💓 CORAZONES -->
+<div class="corazones" id="corazones"></div>
+
+<div id="regalo">
+    <div id="tapa"></div>
+    <div class="texto-regalo">YAD</div>
+</div>
+
+
+<!-- 💌 CARTA -->
+<div id="carta">
+    <div class="carta-contenido">
+        <div class="fecha"></div>
+        <div class="saludo">YAD</div>
+
+        <div id="l1" class="texto"></div>
+        <div id="l2" class="texto"></div>
+        <div id="l3" class="texto"></div>
+        <div id="l4" class="texto"></div>
+        <div id="l5" class="texto"></div>
+        <div id="l6" class="texto"></div>
+        <div id="l7" class="texto"></div>
+
+
+        <button id="sorpresa">TÚ</button>
+        <div class="firma">ZE 💖</div>
+        <div class="sello">Y</div>
+
+    </div>
+</div>
+
+<!-- 📸 8 FOTOS -->
+<div class="fotos">
+    <div class="foto"><img src="1yad.jpg"></div>
+    <div class="foto"><img src="2yad.jpg"></div>
+    <div class="foto"><img src="3yad.jpg"></div>
+    <div class="foto"><img src="4yad.jpg"></div>
+    <div class="foto"><img src="5yad.jpg"></div>
+    <div class="foto"><img src="6yad.jpg"></div>
+    <div class="foto"><img src="7yad.jpg"></div>
+    <div class="foto"><img src="8yad.jpg"></div>
+</div>
+
+<!-- 🎵 MÚSICA -->
+<audio id="musica">
+    <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+/* 💓 CORAZONES */
+const cont=document.getElementById("corazones");
+for(let i=0;i<35;i++){
+ const c=document.createElement("span");
+ c.textContent="❤";
+ c.style.left=Math.random()*100+"vw";
+ c.style.fontSize=14+Math.random()*18+"px";
+ c.style.animationDuration=6+Math.random()*6+"s";
+ c.style.animationDelay=Math.random()*5+"s";
+ cont.appendChild(c);
+}
+
+/* 🎵 MÚSICA */
+const musica=document.getElementById("musica");
+musica.volume=0.35;
+
+/* ELEMENTOS */
+const regalo=document.getElementById("regalo");
+const carta=document.getElementById("carta");
+const sorpresa=document.getElementById("sorpresa");
+const fotos=document.querySelectorAll(".foto");
+
+/* TEXTO */
+const textos=[
+ "Hay personas que se vuelven hogar,que sin darse cuenta te acompañan en silencios, en risas y en momentos que no siempre se ven, pero se sienten.",
+ "Tú eres una de esas personas..",
+ "Tu amistad es luz en los días nublados, calma cuando todo pesa y una alegría que llega sin hacer ruido.",
+ "No imaginas lo valiosa que eres para mí ni cuánto agradezco que la vida me haya regalado tu presencia.",
+ "Ojalá nunca olvides lo especial que eres,",
+ "porque tu corazón deja huellas bonitas,",
+ "y yo me siento muy afortunado de caminar a tu lado. 💗"
+];
+const lineas=[l1,l2,l3,l4,l5,l6,l7];
+let t=0,l=0;
+
+function escribir(){
+ if(t<textos.length){
+  if(l<textos[t].length){
+   lineas[t].innerHTML+=textos[t][l++];
+   setTimeout(escribir,45);
+  }else{
+   l=0;t++;
+   setTimeout(escribir,700);
+  }
+ }else{
+  sorpresa.style.display="block";
+ }
+}
+
+/* FOTOS DISPERSAS */
+function mostrarFotos(){
+ fotos.forEach((f,i)=>{
+  f.style.left=Math.random()*80+"vw";
+  f.style.top=Math.random()*70+"vh";
+  setTimeout(()=>f.classList.add("mostrar"),i*500);
+ });
+}
+
+/* CORAZÓN FINAL (8 FOTOS) */
+function formarCorazon(){
+ const pos=[
+  [50,25],[42,20],[58,20],[35,30],
+  [65,30],[42,40],[58,40],[50,50]
+ ];
+ fotos.forEach((f,i)=>{
+  f.style.left=pos[i][0]+"vw";
+  f.style.top=pos[i][1]+"vh";
+  f.classList.add("corazon-final");
+ });
+ carta.classList.add("carta-oculta");
+}
+
+
+/* INICIO */
+regalo.onclick=()=>{
+ regalo.classList.add("abierto");
+ setTimeout(()=>{
+  document.body.classList.add("carta-activa");
+  carta.style.display="block";
+  escribir();
+  mostrarFotos();
+ },900);
+};
+sorpresa.onclick=formarCorazon;
+</script>
+
+</body>
+</html>
